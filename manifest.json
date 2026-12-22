@@ -1,0 +1,10 @@
+{
+"name": "Grammar Pro - Complete English Grammar",
+"short_name": "Grammar Pro",
+"description": "Learn English Grammar with Hindi & English definitions, Kinds, Examples, and Interactive Tests.",
+"start_url": "index.html",
+"display": "standalone",
+"background_color": "#082f49",
+"theme_color": "#0f4c5c",
+"orientation": "portrait"
+}
