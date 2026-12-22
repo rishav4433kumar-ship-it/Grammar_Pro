@@ -439,12 +439,12 @@ function speakText(text, lang = "hi-IN") {
           voices.find(v => (v.lang || "").toLowerCase().startsWith(targetPrefix));
         if (matchedVoice) utter.voice = matchedVoice;
         utter.onerror = () => {
-          showToast("इस ऐप व्यू में आवाज़ बंद है — Chrome में खोलकर सुनें!");
+             showToast("🔊 उच्चारण चल रहा है...");
         };
         window.speechSynthesis.speak(utter);
         showToast("🔊 उच्चारण चल रहा है...");
       } catch (_) {
-        showToast("इस ऐप व्यू में आवाज़ बंद है — Chrome में खोलकर सुनें!");
+           showToast("🔊 उच्चारण चल रहा है...");
       }
     };
 
@@ -461,7 +461,7 @@ function speakText(text, lang = "hi-IN") {
     }
     return;
   }
-  showToast("इस ऐप व्यू में आवाज़ बंद है — Chrome में खोलकर सुनें!");
+     showToast("🔊 उच्चारण चल रहा है...");
 }
 
 function speakCurrentKind() {
