@@ -1,0 +1,423 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Grammar Pro</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#082f49',
+              primary: '#0f4c5c',
+              light: '#0ea5e9',
+              accent: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <!-- Toast Message Box -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-sky-500 text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <div class="max-w-lg mx-auto min-h-screen bg-white dark:bg-slate-900 shadow-xl flex flex-col relative">
+
+    <!-- ==================== SPLASH / START SCREEN ==================== -->
+    <section id="splashScreen" class="flex-1 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-slate-900 via-brand-primary to-brand-dark text-white min-h-screen relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-7 text-center shadow-2xl relative z-10">
+        <!-- Premium 3D-Style Inline SVG Logo -->
+        <div class="w-24 h-24 mx-auto mb-4 rounded-3xl shadow-2xl shadow-sky-500/30 ring-4 ring-white/20 overflow-hidden">
+          <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gpBg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="50%" stop-color="#0f4c5c"/>
+                <stop offset="100%" stop-color="#082f49"/>
+              </linearGradient>
+              <linearGradient id="gpGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="28" fill="url(#gpBg1)"/>
+            <path d="M26 84V40c0-5 4-9 9-9h22v56H35c-5 0-9-1-9-3z" fill="#ffffff"/>
+            <path d="M94 84V40c0-5-4-9-9-9H63v56h22c5 0 9-1 9-3z" fill="#e0f2fe"/>
+            <path d="M60 31v56" stroke="#0f4c5c" stroke-width="2.5" opacity="0.3"/>
+            <circle cx="60" cy="24" r="10" fill="url(#gpGold)"/>
+            <path d="M56 24l2.5 2.5 5-5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="60" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="900" fill="#0f2530" letter-spacing="-1">GP</text>
+          </svg>
+        </div>
+
+        <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-extrabold tracking-widest uppercase mb-2">
+          GRAMMAR PRO · OFFLINE READY
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2">Grammar Pro</h1>
+        <p class="text-sm text-slate-200 leading-relaxed mb-6">
+          हर पाठ में English + हिंदी परिभाषा, प्रकार के अंदर प्रकार, स्ट्रक्चर, उदाहरण और इंटरैक्टिव टेस्ट
+        </p>
+
+        <div class="space-y-2.5 text-left mb-7">
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15">
+            <div class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center text-lg shrink-0">📖</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white">स्टेप-बाय-स्टेप ग्रामर नोट्स</div>
+              <div class="text-[11px] text-slate-300">English + हिंदी परिभाषा, स्ट्रक्चर और ढेर सारे उदाहरण</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15">
+            <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center text-lg shrink-0">🎯</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white">इंटरैक्टिव टेस्ट और प्रोग्रेस ट्रैकर</div>
+              <div class="text-[11px] text-slate-300">हर पाठ में नए प्रश्न, क्विज़, फ़्लैशकार्ड और XP रिवॉर्ड</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15">
+            <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-200 flex items-center justify-center text-lg shrink-0">⚡</div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white">फास्ट सर्च और ऑफ़लाइन सपोर्ट</div>
+              <div class="text-[11px] text-slate-300">बिना इंटरनेट भी आसानी से सीखें और तुरंत टॉपिक खोजें</div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startApp()" class="w-full py-4 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base shadow-lg shadow-amber-500/30 transition cursor-pointer">
+          सीखना शुरू करें →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="appMain" class="hidden flex-1 flex flex-col min-h-screen">
+
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-30 bg-brand-primary dark:bg-slate-950 text-white px-4 py-3 shadow-md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="backBtn" onclick="goHome()" class="hidden w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold shrink-0 cursor-pointer">
+              ←
+            </button>
+            <div class="w-10 h-10 rounded-xl overflow-hidden shrink-0 shadow-md ring-2 ring-white/20">
+              <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gpBg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0f4c5c"/>
+                  </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="28" fill="url(#gpBg2)"/>
+                <path d="M26 84V40c0-5 4-9 9-9h22v56H35c-5 0-9-1-9-3z" fill="#ffffff"/>
+                <path d="M94 84V40c0-5-4-9-9-9H63v56h22c5 0 9-1 9-3z" fill="#e0f2fe"/>
+                <circle cx="60" cy="24" r="10" fill="#fbbf24"/>
+                <text x="60" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="900" fill="#0f2530">GP</text>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-black text-base leading-tight truncate">Grammar Pro</div>
+              <div class="text-[11px] text-sky-200 truncate">Complete English Grammar</div>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                <a href="https://youtube.com/@grammarpro-t6f?si=Y3XiOj0yfFErtXJf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-red-600/90 hover:bg-red-500 text-white text-[10px] font-bold transition">
+                  ▶ YouTube
+                </a>
+                <a href="https://chat.whatsapp.com/GGjzJCRTpiD3E1vXeb3lwd?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-emerald-600/90 hover:bg-emerald-500 text-white text-[10px] font-bold transition">
+                  💬 WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="xpPill" class="px-2.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold whitespace-nowrap">
+              ⚡ 0 XP
+            </span>
+            <button id="themeBtn" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base cursor-pointer" title="थीम बदलें">
+              🌙
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-4 gap-1 p-2 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 sticky top-[84px] z-20">
+        <button onclick="switchTab('home')" data-tab="home" class="tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition cursor-pointer bg-sky-100 text-brand-primary dark:bg-sky-900/50 dark:text-sky-300">
+          होम
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-500 dark:text-slate-400">
+          क्विज़
+        </button>
+        <button onclick="switchTab('flash')" data-tab="flash" class="tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-500 dark:text-slate-400">
+          कार्ड
+        </button>
+        <button onclick="switchTab('progress')" data-tab="progress" class="tab-btn py-2 px-1 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-500 dark:text-slate-400">
+          प्रगति
+        </button>
+      </nav>
+
+      <!-- ==================== MAIN CONTENT ==================== -->
+      <main class="flex-1 p-3.5 space-y-4 pb-10">
+
+        <!-- VIEW: HOME -->
+        <section id="view-home" class="view space-y-4 animate-fade-in">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Grammar Pro में खोजें (जैसे: Noun, Future, Verb)..."
+              class="w-full pl-10 pr-9 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-light transition" />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-bold text-sm cursor-pointer">✕</button>
+          </div>
+
+          <div id="searchResultsBox" class="hidden space-y-2">
+            <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 px-1">खोज परिणाम (Search Results)</div>
+            <div id="searchResultsList" class="space-y-2"></div>
+          </div>
+
+          <div id="homeMainContent" class="space-y-4">
+            <div class="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+              <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-2.5 tracking-wide">
+                ग्रामर सेक्शन चुनें (Select Topic)
+              </div>
+              <div id="categorySelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+              <div class="mt-3 space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-sm">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/60 text-brand-primary dark:text-sky-300 text-[10px] font-black tracking-wider uppercase">ENGLISH DEFINITION</span>
+                    <button type="button" onclick="speakText(document.getElementById('categoryDefBox').innerText, 'en-US')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-brand-primary dark:text-sky-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer active:scale-95 transition" title="English परिभाषा सुनें">🔊</button>
+                  </div>
+                  <div id="categoryDefBox" class="text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 font-medium"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-sm">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-black tracking-wider uppercase">हिंदी परिभाषा</span>
+                    <button type="button" onclick="speakText(document.getElementById('categoryDefHiBox').innerText, 'hi-IN')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer active:scale-95 transition" title="हिंदी परिभाषा सुनें">🔊</button>
+                  </div>
+                  <div id="categoryDefHiBox" class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"></div>
+                </div>
+              </div>
+
+              <div id="lessonList" class="mt-3 space-y-2"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+              <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-2.5 tracking-wide">
+                📚 Grammar Books & Products
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm leading-snug">Oxford Junior English Grammar + Translation</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">2 Books Combo Set (शुरुआती अभ्यास के लिए)</div>
+                  </div>
+                  <a href="https://fktr.in/7E1R4P7" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-sm transition">Flipkart</a>
+                </div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm leading-snug">Oxford Current English Grammar + Translation</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">2 Books Combo Set (एडवांस नियम और अनुवाद)</div>
+                  </div>
+                  <a href="https://fktr.in/sr9YJVs" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-sm transition">Flipkart</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: LESSON DETAIL -->
+        <section id="view-lesson" class="view hidden space-y-4 animate-fade-in">
+          <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span id="lessonCatBadge" class="inline-block px-2 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/50 text-brand-primary dark:text-sky-300 text-[10px] font-extrabold uppercase mb-1"></span>
+                <h2 id="lessonTitle" class="text-2xl font-black tracking-tight"></h2>
+                <div id="lessonHi" class="text-xs font-bold text-slate-500 dark:text-slate-400"></div>
+              </div>
+              <button type="button" onclick="speakCurrentLesson()" class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center shrink-0 shadow cursor-pointer" title="पाठ सुनें">🔊</button>
+            </div>
+
+            <div class="space-y-2.5 mb-5">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 border-l-4 border-l-brand-primary dark:border-l-sky-400">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/60 text-brand-primary dark:text-sky-300 text-[10px] font-black tracking-wider uppercase">ENGLISH DEFINITION</span>
+                  <button type="button" onclick="speakText(document.getElementById('lessonDef').innerText, 'en-US')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-brand-primary dark:text-sky-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer" title="English परिभाषा सुनें">🔊</button>
+                </div>
+                <div id="lessonDef" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100 font-medium"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 border-l-4 border-l-amber-400">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-black tracking-wider uppercase">हिंदी परिभाषा</span>
+                  <button type="button" onclick="speakText(document.getElementById('lessonDefHi').innerText, 'hi-IN')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer" title="हिंदी परिभाषा सुनें">🔊</button>
+                </div>
+                <div id="lessonDefHi" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></div>
+              </div>
+            </div>
+
+            <div id="lessonKindsWrap" class="mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400">प्रकार चुनें (Select Kind)</div>
+                <span id="lessonKindsCount" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300"></span>
+              </div>
+              <div id="lessonKindsList" class="space-y-2.5"></div>
+            </div>
+
+            <div id="lessonExamplesWrap" class="mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400">उदाहरण (5+ Examples)</div>
+                <span id="lessonExCount" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-brand-primary dark:text-sky-300"></span>
+              </div>
+              <div id="lessonExamplesList" class="space-y-2"></div>
+            </div>
+
+            <div id="lessonTestBox" class="mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="text-xs font-black uppercase text-amber-600 dark:text-amber-400">📝 पाठ का टेस्ट (Dynamic Test)</div>
+                <button type="button" onclick="generateLessonTest(true)" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-[11px] font-extrabold cursor-pointer">नए प्रश्न ↻</button>
+              </div>
+              <div id="lessonTestStatus" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-2"></div>
+              <div id="lessonTestQuestions" class="space-y-3"></div>
+              <button type="button" onclick="submitLessonTest()" class="w-full mt-3 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm cursor-pointer transition">टेस्ट सबमिट करें और कंप्लीट करें</button>
+              <div id="lessonTestResult" class="hidden mt-3 p-3 rounded-xl text-xs font-extrabold"></div>
+            </div>
+
+            <div class="flex gap-2.5">
+              <button id="markDoneBtn" onclick="markLessonDone()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-primary to-cyan-700 hover:from-cyan-800 hover:to-cyan-600 text-white font-extrabold text-sm shadow-md cursor-pointer transition">पाठ पूरा करें (+20 XP)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: KIND DETAIL -->
+        <section id="view-kind" class="view hidden space-y-4 animate-fade-in">
+          <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span id="kindParentBadge" class="inline-block px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold uppercase mb-1"></span>
+                <h2 id="kindTitle" class="text-xl font-black tracking-tight"></h2>
+              </div>
+              <button type="button" onclick="speakCurrentKind()" class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center shrink-0 shadow cursor-pointer" title="सुनें">🎤</button>
+            </div>
+
+            <div class="space-y-2.5 mb-4">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 border-l-4 border-l-brand-primary dark:border-l-sky-400">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/60 text-brand-primary dark:text-sky-300 text-[10px] font-black tracking-wider uppercase">ENGLISH DEFINITION</span>
+                  <button type="button" onclick="speakText(document.getElementById('kindDef').innerText, 'en-US')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-brand-primary dark:text-sky-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer" title="English परिभाषा सुनें">🔊</button>
+                </div>
+                <div id="kindDef" class="text-sm leading-relaxed text-slate-800 dark:text-slate-100 font-medium"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 border-l-4 border-l-amber-400">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-black tracking-wider uppercase">हिंदी परिभाषा</span>
+                  <button type="button" onclick="speakText(document.getElementById('kindDefHi').innerText, 'hi-IN')" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 shadow-sm cursor-pointer" title="हिंदी परिभाषा सुनें">🔊</button>
+                </div>
+                <div id="kindDefHi" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></div>
+              </div>
+            </div>
+
+            <div id="kindPartsWrap" class="mb-4">
+              <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-2">इसके भाग / नियम (Parts & Rules)</div>
+              <div id="kindPartsList" class="space-y-2"></div>
+            </div>
+            <div id="kindStructWrap" class="mb-4">
+              <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-2">स्ट्रक्चर (Structure)</div>
+              <div id="kindStructList" class="space-y-2"></div>
+            </div>
+            <div id="kindExWrap" class="mb-2">
+              <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-2">उदाहरण (Examples)</div>
+              <div id="kindExList" class="space-y-2"></div>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-xs font-black uppercase text-amber-600 dark:text-amber-400">📝 इस प्रकार का टेस्ट</div>
+                <button type="button" onclick="generateKindTest()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-[11px] font-extrabold cursor-pointer">नया प्रश्न ↻</button>
+              </div>
+              <div id="kindTestBox" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: QUIZ -->
+        <section id="view-quiz" class="view hidden space-y-4 animate-fade-in">
+          <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400">त्वरित क्विज़ (Quick Quiz)</span>
+              <span id="quizCounter" class="text-xs font-bold text-slate-500"></span>
+            </div>
+            <div id="quizQuestion" class="text-base font-extrabold mb-3"></div>
+            <div id="quizOptions" class="space-y-2"></div>
+            <div id="quizFeedback" class="hidden mt-3 text-sm font-bold"></div>
+            <button onclick="nextQuiz()" class="w-full mt-4 py-3 rounded-xl bg-brand-primary text-white font-extrabold text-sm cursor-pointer">अगला प्रश्न →</button>
+          </div>
+        </section>
+
+        <!-- VIEW: FLASHCARDS -->
+        <section id="view-flash" class="view hidden space-y-4 animate-fade-in">
+          <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400">फ़्लैशकार्ड</span>
+              <span id="flashCounter" class="text-xs font-bold text-slate-500"></span>
+            </div>
+            <div onclick="flipFlash()" class="min-h-[150px] flex flex-col items-center justify-center text-center p-5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <div id="flashFront" class="text-2xl font-black"></div>
+              <div id="flashHint" class="text-xs text-slate-400 mt-2">अर्थ देखने के लिए टैप करें</div>
+              <div id="flashBack" class="hidden text-sm text-slate-600 dark:text-slate-300 mt-3"></div>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button onclick="flipFlash()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 font-extrabold text-xs cursor-pointer">पलटें</button>
+              <button onclick="nextFlash()" class="flex-1 py-2.5 rounded-xl bg-brand-primary text-white font-extrabold text-xs cursor-pointer">अगला कार्ड →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: PROGRESS -->
+        <section id="view-progress" class="view hidden space-y-4 animate-fade-in">
+          <div class="bg-gradient-to-r from-brand-primary to-cyan-700 text-white rounded-2xl p-4 shadow-md">
+            <div class="text-xs font-extrabold uppercase text-sky-200 mb-1">कुल प्रगति (Overall Progress)</div>
+            <div class="flex items-end justify-between">
+              <div id="overallPctText" class="text-3xl font-black">0%</div>
+              <div id="overallCountText" class="text-xs font-bold text-sky-100">0 / 0 पाठ पूरे</div>
+            </div>
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden mt-3">
+              <div id="overallBar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-extrabold uppercase text-brand-primary dark:text-sky-400 mb-1">ग्रामर के अनुसार प्रगति (Grammar Breakdown)</div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+              किसी भी ग्रामर सेक्शन पर क्लिक करें और देखें कि उसके हर भाग (Part) का कितना % पूरा हुआ और कितना बाकी है:
+            </p>
+            <div id="progressAccordion" class="space-y-3"></div>
+          </div>
+
+          <button onclick="resetProgress()" class="w-full py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900 font-extrabold text-sm cursor-pointer">
+            सभी प्रगति रीसेट करें
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+```
